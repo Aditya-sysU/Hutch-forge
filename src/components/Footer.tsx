@@ -45,8 +45,8 @@ export function Footer({ onNavigate, className = '' }: FooterProps) {
       {/* 1. Subtle Architectural Grid & Ambient Gradient Overlays (Matching 'Research to Launch' Palette) */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
         {/* Soft atmospheric warm gray & ambient glow */}
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] sm:w-[1100px] h-[350px] bg-radial-[circle_at_center] from-black/[0.04] via-black/[0.015] to-transparent blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[450px] h-[300px] bg-radial-[circle_at_bottom_right] from-[#1368e6]/[0.05] via-transparent to-transparent blur-2xl pointer-events-none" />
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] sm:w-[1100px] h-[350px] bg-radial-[circle_at_center] from-black/[0.04] via-black/[0.015] to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[450px] h-[300px] bg-radial-[circle_at_bottom_right] from-[#1368e6]/[0.05] via-transparent to-transparent pointer-events-none" />
 
         {/* Subtle grid pattern overlay for editorial craft */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none opacity-60" />

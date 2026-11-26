@@ -5,7 +5,7 @@ export const FAQS: FAQItem[] = [
     id: 'what-we-do',
     category: 'General',
     question: 'What kind of studio is Hutchforge?',
-    answer: 'Hutchforge is a small, highly considered creative digital studio specializing exclusively in Web Design, UI/UX Design, Website Development, Landing Pages, and Digital Experiences. We are not a full-service marketing agency or a corporate consultancy — we focus strictly on crafting exceptional digital flagships with engineering precision and editorial restraint.',
+    answer: 'Hutchforge is a focused digital studio specializing in UI/UX Design, Website Development, Custom CRM Software, Inventory Management Software, Billing & Invoicing Software, and Social Media Creatives. We build dependable websites and bespoke business software tailored around real operational workflows.',
   },
   {
     id: 'design-and-dev',
@@ -47,6 +47,6 @@ export const FAQS: FAQItem[] = [
     id: 'maintenance-support',
     category: 'Engagement',
     question: 'Do you provide post-launch support and maintenance?',
-    answer: 'Yes. Every project includes a post-launch warranty period for fine-tuning. We also offer ongoing studio retainers for clients who require continuous design evolution, new landing page rollouts, and proactive technical maintenance.',
+    answer: 'Yes. Every project includes a post-launch warranty period for fine-tuning. We also offer ongoing studio retainers for clients who require continuous design evolution, new feature rollouts, and proactive technical maintenance.',
   },
 ];

@@ -42,24 +42,19 @@ export function StaggeredHeading({
   const wordVariants = {
     hidden: editorialMask
       ? {
-          y: '115%',
+          y: '110%',
           opacity: 0,
-          rotateZ: 2,
-          filter: 'blur(6px)',
         }
       : {
-          y: 24,
+          y: 18,
           opacity: 0,
-          filter: 'blur(8px)',
         },
     visible: {
       y: '0%',
       opacity: 1,
-      rotateZ: 0,
-      filter: 'blur(0px)',
       transition: {
-        duration,
-        ease: [0.16, 1, 0.3, 1], // Editorial luxury ease curve
+        duration: Math.min(duration, 0.65),
+        ease: [0.16, 1, 0.3, 1],
       },
     },
   };
@@ -72,7 +67,7 @@ export function StaggeredHeading({
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, margin: '-60px' }}
+      viewport={{ once, margin: '-20px' }}
     >
       {words.map((word, idx) => {
         const isHighlighted = highlightWords.some(
@@ -117,11 +112,11 @@ export function StaggeredBadge({
 }: StaggeredBadgeProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-40px' }}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-20px' }}
       transition={{
-        duration: 0.65,
+        duration: 0.5,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}

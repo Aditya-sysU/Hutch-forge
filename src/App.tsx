@@ -44,26 +44,26 @@ export default function App() {
   const navigateTo = (route: PageRoute) => {
     setCurrentRoute(route);
     window.location.hash = route === 'home' ? '' : `#${route}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#F5F5F5] flex flex-col justify-between selection:bg-[#0055FF] selection:text-white font-sans antialiased overflow-x-hidden">
+    <div className="min-h-screen bg-[#050505] text-[#F5F5F5] flex flex-col justify-between selection:bg-[#0055FF] selection:text-white font-sans antialiased overflow-x-clip">
       {/* Floating Capsule Header / Navigation */}
       <Navigation
         currentRoute={currentRoute}
         onNavigate={navigateTo}
       />
 
-      {/* Main Page View with Smooth Page Transitions */}
+      {/* Main Page View with Fast Smooth Page Transitions */}
       <main className="flex-1 w-full flex flex-col">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentRoute}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.14, ease: 'easeOut' }}
             className="w-full flex-1"
           >
             {currentRoute === 'home' && (

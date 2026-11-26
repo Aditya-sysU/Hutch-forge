@@ -22,6 +22,9 @@ import {
   Globe,
   ChevronDown,
   Share2,
+  Users,
+  Package,
+  Receipt,
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -47,7 +50,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   };
 
   const phaseIcons = [Compass, Sparkles, Terminal];
-  const serviceIcons = [Layers, Compass, Terminal, Globe, Sparkles, Share2];
+  const serviceIcons = [Compass, Terminal, Users, Package, Receipt, Share2];
   const displayedProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 2);
 
   return (
@@ -93,7 +96,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               return (
                 <div
                   key={service.id}
-                  className="bento-card p-6 sm:p-8 flex flex-col justify-between space-y-6 bg-[#0a0a0a] border border-white/10 hover:border-[#1368e6]/40 transition-all duration-300 h-full shadow-lg"
+                  className="bento-card p-6 sm:p-8 flex flex-col justify-between space-y-6 bg-[#0a0a0a] border border-white/10 hover:border-[#1368e6]/40 transition-[transform,border-color,box-shadow] duration-300 h-full shadow-lg"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
@@ -258,7 +261,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-3xl bg-[#0a0a0a] border border-white/10 hover:border-[#1368e6]/60 transition-all duration-500 overflow-hidden flex flex-col justify-between shadow-2xl hover:shadow-[0_20px_50px_rgba(19,104,230,0.22)] hover:-translate-y-1 cursor-pointer h-full"
+                className="group rounded-3xl bg-[#0a0a0a] border border-white/10 hover:border-[#1368e6]/60 transition-[transform,border-color,box-shadow] duration-300 overflow-hidden flex flex-col justify-between shadow-2xl hover:shadow-[0_20px_50px_rgba(19,104,230,0.22)] hover:-translate-y-1 cursor-pointer h-full"
               >
                 {/* Real Website Hero Mockup Preview */}
                 <div className="relative overflow-hidden bg-[#000000]">
@@ -280,7 +283,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <img
                       src={project.image}
                       alt={project.imageAlt}
-                      className="w-full h-full object-cover object-center filter brightness-95 group-hover:scale-105 transition-transform duration-700 ease-out"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-center filter brightness-95 group-hover:scale-105 transition-transform duration-500 ease-out"
                       onError={(e) => {
                         const target = e.currentTarget;
                         if (!target.dataset.fallback) {

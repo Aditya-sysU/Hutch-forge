@@ -14,18 +14,27 @@ export function Navigation({ currentRoute, onNavigate }: NavigationProps) {
   const [isPastHero, setIsPastHero] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // If we are on the home page, check if scroll passed the hero section height (approx ~85% of window height or 700px)
+    let ticking = false;
+
+    const updatePastHero = () => {
+      ticking = false;
       if (currentRoute === 'home') {
         const threshold = window.innerHeight * 0.85;
-        setIsPastHero(window.scrollY > threshold);
+        const nextState = window.scrollY > threshold;
+        setIsPastHero((prev) => (prev !== nextState ? nextState : prev));
       } else {
-        // On non-home pages without the large hero canvas, keep light/white styling active
         setIsPastHero(true);
       }
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updatePastHero);
+      }
+    };
+
+    updatePastHero();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
     return () => {
@@ -37,16 +46,15 @@ export function Navigation({ currentRoute, onNavigate }: NavigationProps) {
   const handleNavClick = (route: PageRoute) => {
     onNavigate(route);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <>
       {/* Top Floating Header with Dynamic Theme Transition */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-3.5 sm:px-6 md:px-8 lg:px-12 py-3 sm:py-3.5 md:py-4 pointer-events-none transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-3.5 sm:px-6 md:px-8 lg:px-12 py-3 sm:py-3.5 md:py-4 pointer-events-none transition-[background-color,border-color,box-shadow] duration-300 ${
           isPastHero
-            ? 'bg-white/90 backdrop-blur-xl border-b border-black/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
+            ? 'bg-white/95 backdrop-blur-md border-b border-black/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.06)]'
             : 'bg-transparent'
         }`}
       >

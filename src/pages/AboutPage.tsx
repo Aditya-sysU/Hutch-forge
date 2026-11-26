@@ -24,13 +24,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           {/* Primary Statement */}
           <div className="space-y-4 text-sm text-white/80 leading-relaxed font-light">
             <p className="text-sm font-semibold text-white">
-              hutchforge builds websites for brands that care about how they show up.
+              hutchforge builds websites and custom business software for brands that care about clarity and performance.
             </p>
             <p className="text-sm text-white/70">
-              From UI/UX and web design to development and landing pages, we bring the visual and functional parts of a website together in one place.
+              From UI/UX design and website development to custom CRM, inventory management, and billing software, we bring visual craft and operational engineering together in one place.
             </p>
             <p className="text-sm text-white/70">
-              We keep things clear, considered, and built around the brand, not unnecessary features or crowded design.
+              We keep things clear, considered, and built around how your business actually works—not unnecessary bloat.
             </p>
           </div>
         </div>
@@ -48,20 +48,20 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
           <div className="md:col-span-8 space-y-4 text-sm text-white/70 font-light leading-relaxed">
             <p className="text-sm text-white font-normal">
-              We partner with growing businesses that want their online presence to match the quality of what they do.
+              We partner with growing businesses that want their online presence and internal systems to match the quality of what they do.
             </p>
             <p className="text-sm text-white/60">
-              Whether you are launching a new site, refreshing an established brand, or developing focused landing pages, we work alongside you to deliver a crisp, reliable, and high-performing digital flagship.
+              Whether you are launching a new platform, modernizing your operations with custom CRM or inventory tools, or streamlining billing, we work alongside you to deliver crisp, reliable, high-performing software.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-white/80">
                 Growing Businesses
               </span>
               <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-white/80">
-                Website Redesigns
+                Custom CRM & Billing
               </span>
               <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-white/80">
-                High-Conversion Landing Pages
+                Inventory & Web Systems
               </span>
             </div>
           </div>

@@ -27,7 +27,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     phone: '',
     company: '',
     existingUrl: '',
-    serviceRequired: ['Web Design', 'Website Development'],
+    serviceRequired: ['UI/UX Design', 'Website Development'],
     projectBrief: '',
   });
 
@@ -38,13 +38,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const [copiedRef, setCopiedRef] = useState(false);
 
   const availableServices = [
-    'Web Design',
     'UI/UX Design',
     'Website Development',
-    'Landing Pages',
+    'Custom CRM Software',
+    'Inventory Management Software',
+    'Billing & Invoicing Software',
     'Social Media Creatives',
     'Design Systems',
-    'Digital Experiences',
   ];
 
   const handleServiceToggle = (service: string) => {
@@ -195,7 +195,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         phone: '',
         company: '',
         existingUrl: '',
-        serviceRequired: ['Web Design', 'Website Development'],
+        serviceRequired: ['UI/UX Design', 'Website Development'],
         projectBrief: '',
       });
     } catch (err: any) {

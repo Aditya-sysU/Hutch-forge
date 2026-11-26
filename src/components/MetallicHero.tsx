@@ -45,7 +45,7 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
       powerPreference: 'high-performance',
       stencil: false,
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.6;
@@ -89,27 +89,20 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
     scene.environment = envRenderTarget.texture;
 
     // 4. Create the Fin-Ribbed Metallic Turbine Helix / Slinky Coil Geometry
-    // Matching the video: An array of hundreds of individual metallic blade fins
-    // positioned along a dynamic, sweeping 3D torus knot / spiral spline.
-    const FIN_COUNT = 340;
+    const FIN_COUNT = 220;
     
     // Sleek chamfered metallic blade geometry
-    const bladeWidth = 0.055;
+    const bladeWidth = 0.065;
     const bladeHeight = 1.15;
-    const bladeDepth = 0.42;
+    const bladeDepth = 0.44;
     const finGeometry = new THREE.BoxGeometry(bladeWidth, bladeHeight, bladeDepth);
 
-    // Premium Dark Chrome / Graphite Titanium Material
-    const finMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x1a1c22),
-      metalness: 0.98,
-      roughness: 0.12,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-      reflectivity: 1.0,
-      iridescence: 0.25,
-      iridescenceIOR: 1.55,
-      envMapIntensity: 2.8,
+    // Optimized Dark Chrome / Graphite Titanium Material (high FPS with studio HDR reflections)
+    const finMaterial = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0x1f222a),
+      metalness: 0.96,
+      roughness: 0.14,
+      envMapIntensity: 2.6,
     });
 
     const instancedFins = new THREE.InstancedMesh(finGeometry, finMaterial, FIN_COUNT);
@@ -197,10 +190,11 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
       if (!container || !renderer || !camera) return;
       const width = container.clientWidth;
       const height = container.clientHeight;
+      if (width === 0 || height === 0) return;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
@@ -233,29 +227,28 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
       return target;
     };
 
-    // 9. Continuous Cinematic Animation Loop (Push, Zoom & Foreground Sweep)
-    let animationFrameId: number;
+    // 9. Continuous Cinematic Animation Loop (Automatically pauses when off-screen or tab hidden)
+    let animationFrameId: number | null = null;
     const clock = new THREE.Clock();
     let time = 0;
+    let isInView = true;
 
     const animate = () => {
+      if (!isInView || document.hidden) {
+        animationFrameId = null;
+        return;
+      }
+
       animationFrameId = requestAnimationFrame(animate);
 
-      const delta = clock.getDelta();
-      time += delta * 0.28; // Hypnotic cinematic flow rate
+      const delta = Math.min(clock.getDelta(), 0.05);
+      time += delta * 0.28;
 
       // Mouse Parallax Smoothing
       const mouse = mouseRef.current;
-      mouse.x += (mouse.targetX - mouse.x) * 0.04;
-      mouse.y += (mouse.targetY - mouse.y) * 0.04;
+      mouse.x += (mouse.targetX - mouse.x) * 0.05;
+      mouse.y += (mouse.targetY - mouse.y) * 0.05;
 
-      // =========================================================================
-      // EXACT VIDEO MATCH CHOREOGRAPHY:
-      // A sweeping loop of hundreds of metallic fins/slats that slowly flows and
-      // rotates, sweeping across the foreground right past the lens with intense
-      // edge reflections and dramatic depth of field.
-      // =========================================================================
-      
       const cycle = time * 0.35;
 
       // Macro Foreground Sweep & Position Transition
@@ -272,10 +265,8 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
       globalEuler.set(rotX, rotY, rotZ, 'XYZ');
       globalQuat.setFromEuler(globalEuler);
 
-      // Flow offset along the curve to make the blades continuously travel/ripple
       const flowOffset = (time * 0.08) % 1.0;
 
-      // Update every single fin blade transformation along the 3D curve without memory allocations
       for (let i = 0; i < FIN_COUNT; i++) {
         const t = (i / FIN_COUNT + flowOffset) % 1.0;
         const nextT = ((i + 1) / FIN_COUNT + flowOffset) % 1.0;
@@ -283,25 +274,20 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
         computeCurvePoint(t, pt);
         computeCurvePoint(nextT, ptNext);
 
-        // Tangent vector
         forwardVector.subVectors(ptNext, pt).normalize();
         sideVector.crossVectors(forwardVector, upVector).normalize();
         normalVector.crossVectors(sideVector, forwardVector).normalize();
 
-        // Apply local rotation and position
         dummy.position.copy(pt);
 
-        // Orient blade to follow the curve with fan-like blade tilt
         const bladeTilt = Math.sin(t * Math.PI * 6 + time * 0.5) * 0.15;
         dummy.quaternion.setFromUnitVectors(yUnitVector, normalVector);
         dummy.rotateOnAxis(forwardVector, bladeTilt);
         dummy.rotateOnAxis(yUnitVector, Math.PI / 2);
 
-        // Apply global sweep & rotation to dummy
         dummy.position.applyQuaternion(globalQuat);
         dummy.position.add(sweepVector);
 
-        // Proximity scale expansion (monumental scale as it passes close to camera)
         const proximity = Math.max(0, (sweepZ + 2.0) / 6.0);
         const scaleMult = 1.0 + Math.pow(proximity, 1.4) * 0.45;
         dummy.scale.set(scaleMult, scaleMult, scaleMult);
@@ -312,7 +298,6 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
 
       instancedFins.instanceMatrix.needsUpdate = true;
 
-      // Dynamic Camera Push / Zoom Tracking
       const cameraPushZ = 8.0 - Math.sin(cycle * 0.5) * 1.8;
       const cameraTiltX = Math.sin(cycle * 0.55) * 0.5 + mouse.x * 0.35;
       const cameraTiltY = Math.cos(cycle * 0.45) * 0.25 + mouse.y * 0.25;
@@ -320,7 +305,6 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
       camera.position.set(cameraTiltX, cameraTiltY, cameraPushZ);
       camera.lookAt(sweepX * 0.22, sweepY * 0.22, 0);
 
-      // Orbiting Key Lights to make specular glints glide along blade tips
       keySpot.position.x = Math.sin(time * 0.8) * 12;
       keySpot.position.y = Math.cos(time * 0.6) * 10 + 6;
       keySpot.position.z = Math.sin(time * 0.4) * 8 + 6;
@@ -328,17 +312,46 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
       edgeGlintLight.position.x = Math.cos(time * 1.1) * 9 + 2;
       edgeGlintLight.position.y = Math.sin(time * 0.7) * 7 - 1;
 
-      // Update particle uniforms
       particleMaterial.uniforms.uTime.value = time;
       particles.rotation.y = time * 0.025;
 
       renderer.render(scene, camera);
     };
 
-    animate();
+    const startLoop = () => {
+      if (animationFrameId === null && isInView && !document.hidden) {
+        clock.getDelta();
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInView = Boolean(entry?.isIntersecting);
+        if (isInView) {
+          startLoop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    intersectionObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden && isInView) {
+        startLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
+      intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       resizeObserver.disconnect();
       pmremGenerator.dispose();
       envRenderTarget.dispose();
@@ -350,11 +363,12 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
     };
   }, []);
 
-  // Subtle Mouse Parallax Handler
+  // Lightweight Mouse Parallax Handler (uses client dimensions without forcing reflow)
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+    const w = e.currentTarget.clientWidth || window.innerWidth;
+    const h = e.currentTarget.clientHeight || window.innerHeight;
+    const nx = (e.clientX / w) * 2 - 1;
+    const ny = -((e.clientY / h) * 2 - 1);
     mouseRef.current.targetX = nx;
     mouseRef.current.targetY = ny;
   };
@@ -372,7 +386,7 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
       {/* 3D WebGL Metallic Canvas Layer */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full z-0 pointer-events-auto"
+        className="absolute inset-0 w-full h-full z-0 pointer-events-none"
       />
 
       {/* Atmospheric Cinematic Gradients (Vignette & Deep Contrast) */}
@@ -409,15 +423,13 @@ export function MetallicHero({ onNavigate, onExploreClick }: MetallicHeroProps) 
                   variants={{
                     hidden: {
                       opacity: 0,
-                      y: '115%',
-                      filter: 'blur(8px)',
+                      y: '110%',
                     },
                     visible: {
                       opacity: 1,
                       y: '0%',
-                      filter: 'blur(0px)',
                       transition: {
-                        duration: 0.9,
+                        duration: 0.75,
                         ease: [0.16, 1, 0.3, 1],
                       },
                     },
