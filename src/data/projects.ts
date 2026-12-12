@@ -2,6 +2,23 @@ import { Project } from '../types';
 
 export const PROJECTS: Project[] = [
   {
+    id: 'thelawtech-web',
+    title: 'TheLawTech Web',
+    client: 'TheLawTech',
+    year: '2025',
+    category: 'Legal Tech Platform & Web Architecture',
+    services: ['Figma UI/UX Design', 'Legal Tech Interface', 'Interactive Prototype', 'Digital Brand Architecture'],
+    description: 'Modern legal technology web platform prototype crafted in Figma, built to simplify legal workflows, client intake, and intelligent case management with crisp editorial hierarchy.',
+    liveUrl: 'https://www.figma.com/proto/UCuYMTA0tmcTj4bAUnMzXG/TheLawTech-Web?node-id=48-157&p=f&t=VSqmPKpGLwgIv8f9-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
+    featured: true,
+    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80',
+    imageAlt: 'TheLawTech Web official interactive prototype on Figma',
+    palette: ['#0B132B', '#1368E6', '#38BDF8', '#F8FAFC'],
+    techStack: ['Figma', 'UI/UX Design', 'Design Systems', 'React', 'TypeScript'],
+    overview: 'Official interactive web prototype for TheLawTech Web at figma.com/proto/UCuYMTA0tmcTj4bAUnMzXG/TheLawTech-Web.',
+    deliverables: ['Interactive Figma Prototype', 'Legal Tech UI System', 'Web Platform Architecture'],
+  },
+  {
     id: 'katzcoffee',
     title: 'Katz Coffee',
     client: 'Katz Coffee',
