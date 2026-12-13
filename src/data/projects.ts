@@ -2,6 +2,23 @@ import { Project } from '../types';
 
 export const PROJECTS: Project[] = [
   {
+    id: 'blueseacatering',
+    title: 'Blue Sea Catering',
+    client: 'Blue Sea Catering & Banquets',
+    year: '2025',
+    category: 'Luxury Hospitality, Catering & Events Platform',
+    services: ['Hospitality Web Architecture', 'UI/UX Design', 'Venue & Menu Showcase', 'Event Inquiry Pipeline'],
+    description: 'Premier luxury catering, fine dining, and oceanfront banqueting platform showcasing bespoke culinary experiences, destination wedding catering, and curated hospitality spaces in Mumbai and globally.',
+    liveUrl: 'https://blueseacatering.com/',
+    featured: true,
+    image: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=80',
+    imageAlt: 'Blue Sea Catering luxury hospitality and banquets at blueseacatering.com',
+    palette: ['#0A1628', '#1368E6', '#D4AF37', '#F8FAFC'],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Hospitality CMS'],
+    overview: 'Official luxury catering and banqueting web platform for blueseacatering.com.',
+    deliverables: ['Luxury Brand Flagship', 'Venue & Culinary Showcase', 'Event Consultation Flow'],
+  },
+  {
     id: 'thelawtech-web',
     title: 'TheLawTech Web',
     client: 'TheLawTech',
