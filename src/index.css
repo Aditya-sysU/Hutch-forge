@@ -196,3 +196,23 @@
 .radial-glow {
   background: radial-gradient(circle at 50% 0%, rgba(0, 85, 255, 0.15) 0%, rgba(5, 5, 5, 0) 70%);
 }
+
+/* Surreal gentle atmospheric light drift */
+@keyframes surreal-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.04);
+  }
+}
+
+.animate-surreal-drift {
+  animation: surreal-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-surreal-drift-slow {
+  animation: surreal-drift 22s ease-in-out infinite reverse;
+  will-change: transform;
+}

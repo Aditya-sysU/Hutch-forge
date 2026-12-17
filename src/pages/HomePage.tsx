@@ -6,6 +6,7 @@ import { PROCESS_PHASES, ENGAGEMENT_PLANS } from '../data/studioData';
 import { FAQS } from '../data/faq';
 import { MetallicHero } from '../components/MetallicHero';
 import { StaggeredHeading, StaggeredBadge } from '../components/TextReveal';
+import { WebsiteShowcase } from '../components/WebsiteShowcase';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowUpRight,
@@ -14,13 +15,10 @@ import {
   Terminal,
   Sparkles,
   CheckCircle2,
-  ExternalLink,
   Plus,
   Minus,
   Check,
   ShieldCheck,
-  Globe,
-  ChevronDown,
   Share2,
   Users,
   Package,
@@ -33,7 +31,6 @@ interface HomePageProps {
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const [openFaqIds, setOpenFaqIds] = useState<string[]>([]);
-  const [showAllProjects, setShowAllProjects] = useState(false);
 
   const toggleFaq = (id: string) => {
     setOpenFaqIds((prev) =>
@@ -41,17 +38,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
     );
   };
 
-  const getDomain = (url: string) => {
-    try {
-      return new URL(url).hostname.replace(/^www\./, '');
-    } catch {
-      return url;
-    }
-  };
-
   const phaseIcons = [Compass, Sparkles, Terminal];
   const serviceIcons = [Compass, Terminal, Users, Package, Receipt, Share2];
-  const displayedProjects = showAllProjects ? PROJECTS : PROJECTS.slice(0, 2);
 
   return (
     <div className="relative w-full bg-[#000000] text-[#F5F5F5] selection:bg-[#1368e6] selection:text-white">
@@ -225,136 +213,91 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. SELECTED WORK: Projects We're Proud Of                                 */}
+      {/* 4. SELECTED WORK: Seamless & Surreal Cobalt Mist Showcase                 */}
       {/* ========================================================================= */}
-      <section className="w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[#020202] border-t border-white/10">
-        <div className="max-w-7xl mx-auto w-full space-y-12">
-          {/* Section Header */}
-          <div className="border-b border-white/10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <StaggeredBadge className="mb-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1368e6]/10 border border-[#1368e6]/25 text-[11px] font-mono text-[#93c5fd]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#1368e6]" />
-                  <span>CURATED RECENT COMMISSIONS</span>
-                </div>
-              </StaggeredBadge>
-              <StaggeredHeading
-                text="Projects we're proud of."
-                as="h2"
-                className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-white font-sans"
-              />
+      <section className="w-full relative overflow-hidden bg-[#F7F7F7] text-[#131515]">
+        {/* Top Seamless Dissolve from Section 3 (#ECECEC) into Luminous Mist */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-56 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, #ECECEC 0%, rgba(236, 236, 236, 0.72) 38%, rgba(247, 247, 247, 0) 100%)',
+          }}
+        />
+
+        {/* Surreal Atmospheric Cobalt & Periwinkle Light Blooms */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none overflow-hidden"
+        >
+          <div
+            className="animate-surreal-drift absolute top-20 left-1/2 -translate-x-1/2 w-[920px] h-[520px] rounded-full opacity-55 blur-[110px]"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(47, 91, 255, 0.28) 0%, rgba(128, 174, 255, 0.34) 42%, rgba(247, 247, 247, 0) 76%)',
+            }}
+          />
+          <div
+            className="animate-surreal-drift-slow absolute top-56 -left-32 w-[560px] h-[560px] rounded-full opacity-50 blur-[120px]"
+            style={{
+              background:
+                'radial-gradient(circle at center, rgba(156, 196, 255, 0.52) 0%, rgba(196, 181, 255, 0.25) 45%, rgba(247, 247, 247, 0) 75%)',
+            }}
+          />
+          <div
+            className="animate-surreal-drift absolute bottom-32 -right-24 w-[620px] h-[520px] rounded-full opacity-45 blur-[120px]"
+            style={{
+              background:
+                'radial-gradient(circle at center, rgba(47, 91, 255, 0.22) 0%, rgba(168, 198, 255, 0.32) 48%, rgba(247, 247, 247, 0) 78%)',
+            }}
+          />
+
+          {/* Subtle Surreal Horizon Halo Rings */}
+          <div className="absolute top-28 left-1/2 -translate-x-1/2 w-[1100px] h-[1100px] rounded-full border border-[#2F5BFF]/[0.06]" />
+          <div className="absolute top-44 left-1/2 -translate-x-1/2 w-[820px] h-[820px] rounded-full border border-[#2F5BFF]/[0.05]" />
+        </div>
+
+        <div className="max-w-5xl mx-auto w-full px-5 sm:px-8 lg:px-10 pt-28 sm:pt-36 pb-40 sm:pb-48 relative z-10 space-y-14 sm:space-y-16">
+          {/* Minimal Header floating in serene light */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-[#2F5BFF]">
+                Selected work
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#131515]">
+                Websites we&apos;ve built
+              </h2>
             </div>
             <button
+              type="button"
               onClick={() => onNavigate('work')}
-              className="btn-pill-secondary text-xs self-start md:self-end cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 hover:bg-[#2F5BFF] text-[#131515] hover:text-white ring-1 ring-black/[0.08] backdrop-blur-xl text-xs font-semibold transition-all duration-300 shadow-[0_10px_28px_-10px_rgba(47,91,255,0.22)] self-start md:self-end cursor-pointer"
             >
-              <span>View All Commissions</span>
+              <span>See all projects</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Real Projects Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            {displayedProjects.map((project) => (
-              <a
-                key={project.id}
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-3xl bg-[#0a0a0a] border border-white/10 hover:border-[#1368e6]/60 transition-[transform,border-color,box-shadow] duration-300 overflow-hidden flex flex-col justify-between shadow-2xl hover:shadow-[0_20px_50px_rgba(19,104,230,0.22)] hover:-translate-y-1 cursor-pointer h-full"
-              >
-                {/* Real Website Hero Mockup Preview */}
-                <div className="relative overflow-hidden bg-[#000000]">
-                  {/* Browser Bar */}
-                  <div className="px-4 py-3 bg-[#111111] border-b border-white/10 flex items-center justify-between text-xs font-mono text-white/50">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
-                    </div>
-                    <span className="text-[12px] font-mono text-white/80 truncate">
-                      {project.liveUrl}
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-white/40 group-hover:text-white transition-colors" />
-                  </div>
-
-                  {/* Hero Image Preview */}
-                  <div className="aspect-[16/10] overflow-hidden relative bg-[#0a0a0a]">
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-center filter brightness-95 group-hover:scale-105 transition-transform duration-500 ease-out"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallback) {
-                          target.dataset.fallback = 'true';
-                          target.src = 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=80';
-                        }
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-40 group-hover:opacity-10 transition-opacity pointer-events-none" />
-
-                    <div className="absolute bottom-4 left-4 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-xs font-mono text-white flex items-center gap-2 shadow-lg z-20">
-                      <Globe className="w-3.5 h-3.5 text-[#1368e6]" />
-                      <span>{getDomain(project.liveUrl)}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Real Website Info & Direct Link */}
-                <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between bg-[#0a0a0a]">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <h3 className="text-2xl font-bold tracking-tight text-white group-hover:text-[#60a5fa] transition-colors">
-                        {project.title}
-                      </h3>
-                      <span className="px-3 py-1 bg-white/5 border border-white/10 text-xs font-mono text-white/70 rounded-full">
-                        {project.category}
-                      </span>
-                    </div>
-                    <p className="text-sm text-white/70 leading-relaxed font-light">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-xs font-mono text-white/50">
-                      Live Flagship • Production
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1368e6] group-hover:text-white transition-colors">
-                      <span>Visit Website</span>
-                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          {/* Small Explore More / See More Button */}
-          <div className="flex flex-col sm:flex-row items-center justify-center pt-4">
-            <button
-              onClick={() => setShowAllProjects(!showAllProjects)}
-              className="group inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#0d0d0d] hover:bg-[#1368e6] border border-white/20 hover:border-[#1368e6] text-white text-xs font-semibold tracking-wide transition-all duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.5)] hover:shadow-[0_6px_24px_rgba(19,104,230,0.5)] cursor-pointer active:scale-95"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#1368e6] group-hover:text-white transition-colors" />
-              <span>{showAllProjects ? 'Show Less Projects' : `Explore More Projects (${PROJECTS.length - 2} More)`}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                  showAllProjects ? 'rotate-180 text-white' : 'text-white/60 group-hover:text-white'
-                }`}
-              />
-            </button>
-          </div>
+          {/* Spacious Minimal Showcase */}
+          <WebsiteShowcase projects={PROJECTS} initialLimit={4} />
         </div>
+
+        {/* Bottom Twilight Dissolve settling into Section 5 (#040404) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-44 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(247, 247, 247, 0) 0%, rgba(188, 208, 255, 0.28) 38%, rgba(16, 30, 86, 0.58) 74%, #040404 100%)',
+          }}
+        />
       </section>
 
       {/* ========================================================================= */}
       {/* 5. PRICING & COLLABORATION: Transparent Engagement                        */}
       {/* ========================================================================= */}
-      <section className="w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[#040404] border-t border-white/10">
+      <section className="w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[#040404]">
         <div className="max-w-7xl mx-auto w-full space-y-12">
           <div className="border-b border-white/10 pb-8">
             <StaggeredBadge className="mb-3">
